@@ -10,7 +10,7 @@
 
 // iOS Scriptable version, independent of Android and repository Release tags.
 // This is separate from the WeRead Skill API's own SKILL_VERSION.
-const APP_VERSION = "0.2.7";
+const APP_VERSION = "0.2.8";
 
 const API_URL = "https://i.weread.qq.com/api/agent/gateway";
 const SKILL_VERSION = "1.0.5";
@@ -800,13 +800,9 @@ async function renderQuoteCard(
   const H =
     layout.height;
 
-  // Retina 渲染：
-  // Small / Medium 使用 4×，Large 为降低内存压力使用 2×。
-  // 逻辑尺寸和布局参数保持不变，只调整底层位图像素密度。
-  const RENDER_SCALE =
-    (desktop || family === "large")
-      ? 2
-      : 4;
+  // 中号和大号的位图面积控制在小号以下，以减少 iOS 小组件的内存开销。
+  const iosScale = family === "small" ? 4 : 1.5;
+  const RENDER_SCALE = desktop ? 2 : iosScale;
 
   const quote =
     String(data.quote);
